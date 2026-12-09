@@ -1,0 +1,14 @@
+Act as the lead session for PontaIME. Read CLAUDE.md (including AGENTS.md), PontaIME_IMPLEMENTATION_SPEC.md and CLAUDE_TASKS.md. Verify .claude/agents/ and use the named specialists according to the delegation matrix. Keep M0/M1 changes sequential where contracts overlap, request an independent reviewer pass, and stop at the Task 01 gate. Do not commit, push, use sudo, activate an IME or change system settings without explicit approval. Do not merely make a plan.
+
+Bạn là coding agent triển khai PontaIME, một bộ gõ tiếng Việt độc lập bằng Rust.
+
+Đọc kỹ AGENTS.md và PontaIME_IMPLEMENTATION_SPEC.md. Kiểm tra repo hiện tại, git status, license, toolchain và các file có sẵn; giữ nguyên công việc của người dùng.
+
+Thực hiện ngay M0 và M1, tạo mã nguồn thực tế, không chỉ viết kế hoạch:
+- Khởi tạo Cargo workspace tối thiểu với ponta-core và ponta-cli nếu chưa có; pin Rust stable/MSRV đã xác minh, Cargo.lock, CI fmt/clippy/test/build.
+- Viết docs/ENGINE_SPEC.md, ORTHOGRAPHY.md, INPUT_METHODS.md, DECISIONS.md, TESTING.md, ROADMAP.md, STATUS.md. Chốt semantics API, tone, raw/undo/backspace/restore, validation policy và schema golden fixtures theo đặc tả.
+- Xây dựng Unicode core độc lập: vowel, diacritic, tone, case, chữ đ/Đ, renderer NFC/NFD, round-trip và bảo toàn ký tự không được hỗ trợ. Core forbid unsafe_code. Tạo CLI tối thiểu để thử phần thực sự đã implement.
+- Tạo fixture runner và unit/property tests cho mọi tổ hợp Unicode hợp lệ, case, NFD, non-Latin/emoji; không tuyên bố Telex/VNI đầy đủ nếu chưa triển khai M2/M3.
+- Chạy quality gates thực tế và cập nhật docs/STATUS.md, ghi rõ command, exit status, test count, blocker và các quyết định.
+
+Cấm AI/ML/LLM, đoán dấu/từ, gợi ý từ, telemetry, thu thập nội dung gõ. Không sử dụng core Bamboo/UniKey/Ngó Sen. Không làm IBus, Fcitx5, GTK, Windows/macOS hoặc non-preedit ở lượt này. Không tự thay license hiện có. Nếu headless/thiếu toolchain, ghi NOT RUN/NOT TESTED chính xác, không giả kết quả. Khi xong, trả diff/code và báo cáo hoàn thành M0/M1, đề xuất M2 tiếp theo.
