@@ -1,0 +1,18 @@
+# Roadmap and acceptance gates
+
+This is the design sequence, not a progress report. See [STATUS](STATUS.md) for actual evidence and [TESTING](TESTING.md) for fixture and test conventions. Run the standard locked workspace checks from `AGENTS.md` at each implementation gate, plus the milestone checks below. Record command, exit code, test count and NOT RUN/NOT TESTED items. Do not advance automatically.
+
+| Milestone | Deliverable | Acceptance evidence |
+|---|---|---|
+| M0 — Foundation (Task 01) | Minimal `ponta-core` and `ponta-cli` workspace, Rust/MSRV and lockfile, CI, design contracts and fixtures | Toolchain and dependencies reviewed, workspace gates run, fixture schema recorded, and the runner actually executes in-scope checks. Later method vectors do not count as executed M1 tests. |
+| M1 — Unicode (Task 01) | Safe Rust recognition and rendering for Vietnamese glyphs, CLI for implemented operations, Unicode fixtures | All model combinations round-trip; exact fallback for unsupported EGCs; canonical spelling, mixed output, `đ` and case checked by executable tests; no desktop dependencies. Stop at this gate. |
+| M2 — Orthography | Independent tables, prefix/complete/invalid analysis, `gi`/`qu`, tone target A/B and coda handling | Provenance and independent goldens for structural decisions, provisional states, both placement policies and ambiguity fallbacks. No method parser, adapter or UI requirement. |
+| M3 — Input methods | Telex/VNI, history, boundaries, modes, overflow, CLI convert/replay | Executable P0 intermediate and commit/disposition vectors; exact raw retention, restoration and edit follow-up tests; overflow and English pass-through verified. |
+| M4 — Core stabilization | Provenance-reviewed corpus and independent oracle, properties/fuzz/regressions, performance measurements | Record actual sample/test counts, seeds, environment and measurements; no known critical core data-loss bug. Targets in the handoff are not results. |
+| M5 — Runtime | Single writer per context, epoch/sequence/revision, owned-span planning, desired/sent/verified states, mock fault transport | Fault injection and deterministic 100,000+ event stress with actual fault schedules; no cross-context edits or blind retries; report unrecoverable uncertainty as degraded. |
+| M6 — IBus | Verify wire contract, component/factory, focus/sensitive handling, preedit default and mock integration | Correct serialization and mock/headless evidence, distinct from desktop compatibility. Non-preedit off by default; no system activation without explicit authorization. |
+| M7 — Compatibility | Real desktop matrix and opt-in non-preedit profiles | Real evidence per supported desktop/app/profile, including focus, selection, Unicode offsets, sensitive fields and input bursts; unsupported or unverified profiles stay on the safe default. |
+| M8 — Settings and packaging | Versioned config, optional separate UI, packaging, user docs and metadata-only diagnostics | Migration and install/upgrade/remove tests, no disruption to existing IMEs, and explicit 1.0 checklist verdicts. Optional VIQR/custom/macro work only with its own verified contract. |
+| M9 — Optional expansion | One new platform/adapter at a time | Starts only after Linux release gate and explicit maintainer approval; each adapter needs separate real-platform evidence. |
+
+No product AI, existing IME core, real keystroke logs or speculative compatibility claims at any milestone. Do not waive the release license/provenance blocker in [Decision records](DECISIONS.md). The release gate also requires real desktop evidence for supported profiles and no known critical data-loss blocker in the supported scope.

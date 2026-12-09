@@ -1,0 +1,1330 @@
+{
+  "schema_version": 1,
+  "fixture": "m1_unicode_glyphs",
+  "status": "executable",
+  "unicode_version": "17.0.0",
+  "oracle": "CPython unicodedata; audited against canonical decomposition and combining classes",
+  "glyph_count": 144,
+  "glyphs": [
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "a",
+      "nfd": "a"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "A",
+      "nfd": "A"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u00e1",
+      "nfd": "a\u0301"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u00c1",
+      "nfd": "A\u0301"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u00e0",
+      "nfd": "a\u0300"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u00c0",
+      "nfd": "A\u0300"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ea3",
+      "nfd": "a\u0309"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ea2",
+      "nfd": "A\u0309"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u00e3",
+      "nfd": "a\u0303"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u00c3",
+      "nfd": "A\u0303"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ea1",
+      "nfd": "a\u0323"
+    },
+    {
+      "base": "A",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ea0",
+      "nfd": "A\u0323"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "\u0103",
+      "nfd": "a\u0306"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "\u0102",
+      "nfd": "A\u0306"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u1eaf",
+      "nfd": "a\u0306\u0301"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u1eae",
+      "nfd": "A\u0306\u0301"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u1eb1",
+      "nfd": "a\u0306\u0300"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u1eb0",
+      "nfd": "A\u0306\u0300"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1eb3",
+      "nfd": "a\u0306\u0309"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1eb2",
+      "nfd": "A\u0306\u0309"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1eb5",
+      "nfd": "a\u0306\u0303"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1eb4",
+      "nfd": "A\u0306\u0303"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1eb7",
+      "nfd": "a\u0323\u0306"
+    },
+    {
+      "base": "A",
+      "diacritic": "Breve",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1eb6",
+      "nfd": "A\u0323\u0306"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "\u00e2",
+      "nfd": "a\u0302"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "\u00c2",
+      "nfd": "A\u0302"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u1ea5",
+      "nfd": "a\u0302\u0301"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u1ea4",
+      "nfd": "A\u0302\u0301"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u1ea7",
+      "nfd": "a\u0302\u0300"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u1ea6",
+      "nfd": "A\u0302\u0300"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ea9",
+      "nfd": "a\u0302\u0309"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ea8",
+      "nfd": "A\u0302\u0309"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1eab",
+      "nfd": "a\u0302\u0303"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1eaa",
+      "nfd": "A\u0302\u0303"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ead",
+      "nfd": "a\u0323\u0302"
+    },
+    {
+      "base": "A",
+      "diacritic": "Circumflex",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1eac",
+      "nfd": "A\u0323\u0302"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "e",
+      "nfd": "e"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "E",
+      "nfd": "E"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u00e9",
+      "nfd": "e\u0301"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u00c9",
+      "nfd": "E\u0301"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u00e8",
+      "nfd": "e\u0300"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u00c8",
+      "nfd": "E\u0300"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ebb",
+      "nfd": "e\u0309"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1eba",
+      "nfd": "E\u0309"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1ebd",
+      "nfd": "e\u0303"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1ebc",
+      "nfd": "E\u0303"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1eb9",
+      "nfd": "e\u0323"
+    },
+    {
+      "base": "E",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1eb8",
+      "nfd": "E\u0323"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "\u00ea",
+      "nfd": "e\u0302"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "\u00ca",
+      "nfd": "E\u0302"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u1ebf",
+      "nfd": "e\u0302\u0301"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u1ebe",
+      "nfd": "E\u0302\u0301"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u1ec1",
+      "nfd": "e\u0302\u0300"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u1ec0",
+      "nfd": "E\u0302\u0300"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ec3",
+      "nfd": "e\u0302\u0309"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ec2",
+      "nfd": "E\u0302\u0309"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1ec5",
+      "nfd": "e\u0302\u0303"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1ec4",
+      "nfd": "E\u0302\u0303"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ec7",
+      "nfd": "e\u0323\u0302"
+    },
+    {
+      "base": "E",
+      "diacritic": "Circumflex",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ec6",
+      "nfd": "E\u0323\u0302"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "i",
+      "nfd": "i"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "I",
+      "nfd": "I"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u00ed",
+      "nfd": "i\u0301"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u00cd",
+      "nfd": "I\u0301"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u00ec",
+      "nfd": "i\u0300"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u00cc",
+      "nfd": "I\u0300"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ec9",
+      "nfd": "i\u0309"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ec8",
+      "nfd": "I\u0309"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u0129",
+      "nfd": "i\u0303"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u0128",
+      "nfd": "I\u0303"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ecb",
+      "nfd": "i\u0323"
+    },
+    {
+      "base": "I",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1eca",
+      "nfd": "I\u0323"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "o",
+      "nfd": "o"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "O",
+      "nfd": "O"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u00f3",
+      "nfd": "o\u0301"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u00d3",
+      "nfd": "O\u0301"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u00f2",
+      "nfd": "o\u0300"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u00d2",
+      "nfd": "O\u0300"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ecf",
+      "nfd": "o\u0309"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ece",
+      "nfd": "O\u0309"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u00f5",
+      "nfd": "o\u0303"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u00d5",
+      "nfd": "O\u0303"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ecd",
+      "nfd": "o\u0323"
+    },
+    {
+      "base": "O",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ecc",
+      "nfd": "O\u0323"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "\u00f4",
+      "nfd": "o\u0302"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "\u00d4",
+      "nfd": "O\u0302"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u1ed1",
+      "nfd": "o\u0302\u0301"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u1ed0",
+      "nfd": "O\u0302\u0301"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u1ed3",
+      "nfd": "o\u0302\u0300"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u1ed2",
+      "nfd": "O\u0302\u0300"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ed5",
+      "nfd": "o\u0302\u0309"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ed4",
+      "nfd": "O\u0302\u0309"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1ed7",
+      "nfd": "o\u0302\u0303"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1ed6",
+      "nfd": "O\u0302\u0303"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ed9",
+      "nfd": "o\u0323\u0302"
+    },
+    {
+      "base": "O",
+      "diacritic": "Circumflex",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ed8",
+      "nfd": "O\u0323\u0302"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "\u01a1",
+      "nfd": "o\u031b"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "\u01a0",
+      "nfd": "O\u031b"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u1edb",
+      "nfd": "o\u031b\u0301"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u1eda",
+      "nfd": "O\u031b\u0301"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u1edd",
+      "nfd": "o\u031b\u0300"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u1edc",
+      "nfd": "O\u031b\u0300"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1edf",
+      "nfd": "o\u031b\u0309"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ede",
+      "nfd": "O\u031b\u0309"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1ee1",
+      "nfd": "o\u031b\u0303"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1ee0",
+      "nfd": "O\u031b\u0303"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ee3",
+      "nfd": "o\u031b\u0323"
+    },
+    {
+      "base": "O",
+      "diacritic": "Horn",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ee2",
+      "nfd": "O\u031b\u0323"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "u",
+      "nfd": "u"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "U",
+      "nfd": "U"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u00fa",
+      "nfd": "u\u0301"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u00da",
+      "nfd": "U\u0301"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u00f9",
+      "nfd": "u\u0300"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u00d9",
+      "nfd": "U\u0300"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ee7",
+      "nfd": "u\u0309"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ee6",
+      "nfd": "U\u0309"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u0169",
+      "nfd": "u\u0303"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u0168",
+      "nfd": "U\u0303"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ee5",
+      "nfd": "u\u0323"
+    },
+    {
+      "base": "U",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ee4",
+      "nfd": "U\u0323"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "\u01b0",
+      "nfd": "u\u031b"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "\u01af",
+      "nfd": "U\u031b"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u1ee9",
+      "nfd": "u\u031b\u0301"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u1ee8",
+      "nfd": "U\u031b\u0301"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u1eeb",
+      "nfd": "u\u031b\u0300"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u1eea",
+      "nfd": "U\u031b\u0300"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1eed",
+      "nfd": "u\u031b\u0309"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1eec",
+      "nfd": "U\u031b\u0309"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1eef",
+      "nfd": "u\u031b\u0303"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1eee",
+      "nfd": "U\u031b\u0303"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ef1",
+      "nfd": "u\u031b\u0323"
+    },
+    {
+      "base": "U",
+      "diacritic": "Horn",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ef0",
+      "nfd": "U\u031b\u0323"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Lower",
+      "nfc": "y",
+      "nfd": "y"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "None",
+      "case": "Upper",
+      "nfc": "Y",
+      "nfd": "Y"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Lower",
+      "nfc": "\u00fd",
+      "nfd": "y\u0301"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "Acute",
+      "case": "Upper",
+      "nfc": "\u00dd",
+      "nfd": "Y\u0301"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Lower",
+      "nfc": "\u1ef3",
+      "nfd": "y\u0300"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "Grave",
+      "case": "Upper",
+      "nfc": "\u1ef2",
+      "nfd": "Y\u0300"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Lower",
+      "nfc": "\u1ef7",
+      "nfd": "y\u0309"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "HookAbove",
+      "case": "Upper",
+      "nfc": "\u1ef6",
+      "nfd": "Y\u0309"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Lower",
+      "nfc": "\u1ef9",
+      "nfd": "y\u0303"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "Tilde",
+      "case": "Upper",
+      "nfc": "\u1ef8",
+      "nfd": "Y\u0303"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Lower",
+      "nfc": "\u1ef5",
+      "nfd": "y\u0323"
+    },
+    {
+      "base": "Y",
+      "diacritic": "None",
+      "tone": "DotBelow",
+      "case": "Upper",
+      "nfc": "\u1ef4",
+      "nfd": "Y\u0323"
+    }
+  ],
+  "dstroke": [
+    {
+      "case": "Lower",
+      "nfc": "\u0111",
+      "nfd": "\u0111"
+    },
+    {
+      "case": "Upper",
+      "nfc": "\u0110",
+      "nfd": "\u0110"
+    }
+  ],
+  "reject": [
+    {
+      "text": "a\u0301\u0302",
+      "reason": "equal-class tone before circumflex is not the canonical \u1ea5"
+    },
+    {
+      "text": "e\u0306",
+      "reason": "e never takes a breve"
+    },
+    {
+      "text": "i\u0302",
+      "reason": "i never takes a circumflex"
+    },
+    {
+      "text": "o\u0306",
+      "reason": "o never takes a breve"
+    },
+    {
+      "text": "u\u0306",
+      "reason": "u never takes a breve"
+    },
+    {
+      "text": "y\u031b",
+      "reason": "y never takes a horn"
+    },
+    {
+      "text": "a\u031b",
+      "reason": "a never takes a horn"
+    },
+    {
+      "text": "a\u0301\u0300",
+      "reason": "two distinct tones"
+    },
+    {
+      "text": "a\u0302\u0302",
+      "reason": "duplicate circumflex"
+    },
+    {
+      "text": "i\u0301\u0323",
+      "reason": "two tones on i"
+    },
+    {
+      "text": "a\u0302\u0301\u0323",
+      "reason": "more than one tone"
+    },
+    {
+      "text": "\u0111\u0301",
+      "reason": "\u0111 is not a vowel and takes no marks"
+    },
+    {
+      "text": "a\u0308",
+      "reason": "diaeresis is not a Vietnamese mark"
+    },
+    {
+      "text": "\u00e1\u0308",
+      "reason": "recognized vowel plus unsupported mark must survive intact"
+    },
+    {
+      "text": "\u00e2\u0308",
+      "reason": "recognized vowel plus unsupported mark must survive intact"
+    },
+    {
+      "text": "\u0301",
+      "reason": "standalone combining mark is not a complete glyph"
+    },
+    {
+      "text": "aa",
+      "reason": "more than one extended grapheme cluster"
+    },
+    {
+      "text": "",
+      "reason": "empty string is not a glyph"
+    }
+  ],
+  "canonical_equivalent": [
+    {
+      "text": "a\u0323\u0302",
+      "equals_nfc": "\u1ead",
+      "reason": "dot-below before circumflex reorders canonically"
+    },
+    {
+      "text": "o\u0323\u031b",
+      "equals_nfc": "\u1ee3",
+      "reason": "dot-below before horn reorders canonically"
+    },
+    {
+      "text": "e\u0302\u0323",
+      "equals_nfc": "\u1ec7",
+      "reason": "circumflex before dot-below reorders canonically"
+    },
+    {
+      "text": "a\u0341",
+      "equals_nfc": "\u00e1",
+      "reason": "U+0341 combining acute tone mark aliases U+0301"
+    },
+    {
+      "text": "o\u0341",
+      "equals_nfc": "\u00f3",
+      "reason": "U+0341 alias on o"
+    },
+    {
+      "text": "A\u0301",
+      "equals_nfc": "\u00c1",
+      "reason": "U+0301 on uppercase A"
+    }
+  ],
+  "preserve": [
+    {
+      "text": "\ud83e\uddd1\u200d\ud83d\udcbb",
+      "reason": "ZWJ emoji sequence"
+    },
+    {
+      "text": "\ud83c\uddfb\ud83c\uddf3",
+      "reason": "regional-indicator flag"
+    },
+    {
+      "text": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+      "reason": "family ZWJ sequence"
+    },
+    {
+      "text": "a\ufe0f",
+      "reason": "variation selector after a base"
+    },
+    {
+      "text": "\u6f22\u5b57",
+      "reason": "CJK"
+    },
+    {
+      "text": "\u041f\u0440\u0438\u0432\u0435\u0442",
+      "reason": "non-Latin Cyrillic"
+    },
+    {
+      "text": "q\u0301",
+      "reason": "unsupported Latin base with a Vietnamese mark"
+    },
+    {
+      "text": "\u0301",
+      "reason": "standalone combining acute"
+    },
+    {
+      "text": "\r\n",
+      "reason": "CRLF is a single grapheme cluster"
+    },
+    {
+      "text": "a\r\nb",
+      "reason": "recognized vowel around CRLF"
+    },
+    {
+      "text": "\t",
+      "reason": "tab"
+    },
+    {
+      "text": " ",
+      "reason": "space"
+    }
+  ]
+}

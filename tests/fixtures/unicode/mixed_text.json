@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "fixture": "m1_mixed_text",
+  "status": "executable",
+  "oracle": "CPython unicodedata (Unicode 17.0.0)",
+  "note": "UTF-8 decode/re-encode must be exact. expected_nfc/expected_nfd are computed independently; preserve cases are invariant in both forms.",
+  "cases": [
+    {
+      "id": "empty",
+      "kind": "empty",
+      "text": "",
+      "expected_nfc": "",
+      "expected_nfd": ""
+    },
+    {
+      "id": "crlf_only",
+      "kind": "preserve",
+      "text": "\r\n",
+      "expected_nfc": "\r\n",
+      "expected_nfd": "\r\n"
+    },
+    {
+      "id": "lf",
+      "kind": "preserve",
+      "text": "\n",
+      "expected_nfc": "\n",
+      "expected_nfd": "\n"
+    },
+    {
+      "id": "tab",
+      "kind": "preserve",
+      "text": "\t",
+      "expected_nfc": "\t",
+      "expected_nfd": "\t"
+    },
+    {
+      "id": "space",
+      "kind": "preserve",
+      "text": " ",
+      "expected_nfc": " ",
+      "expected_nfd": " "
+    },
+    {
+      "id": "zwj_emoji",
+      "kind": "preserve",
+      "text": "\ud83e\uddd1\u200d\ud83d\udcbb",
+      "expected_nfc": "\ud83e\uddd1\u200d\ud83d\udcbb",
+      "expected_nfd": "\ud83e\uddd1\u200d\ud83d\udcbb"
+    },
+    {
+      "id": "family_zwj",
+      "kind": "preserve",
+      "text": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+      "expected_nfc": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+      "expected_nfd": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66"
+    },
+    {
+      "id": "flag",
+      "kind": "preserve",
+      "text": "\ud83c\uddfb\ud83c\uddf3",
+      "expected_nfc": "\ud83c\uddfb\ud83c\uddf3",
+      "expected_nfd": "\ud83c\uddfb\ud83c\uddf3"
+    },
+    {
+      "id": "cjk",
+      "kind": "preserve",
+      "text": "\u6f22\u5b57",
+      "expected_nfc": "\u6f22\u5b57",
+      "expected_nfd": "\u6f22\u5b57"
+    },
+    {
+      "id": "cyrillic",
+      "kind": "preserve",
+      "text": "\u041f\u0440\u0438\u0432\u0435\u0442",
+      "expected_nfc": "\u041f\u0440\u0438\u0432\u0435\u0442",
+      "expected_nfd": "\u041f\u0440\u0438\u0432\u0435\u0442"
+    },
+    {
+      "id": "variation_selector",
+      "kind": "preserve",
+      "text": "a\ufe0f",
+      "expected_nfc": "a\ufe0f",
+      "expected_nfd": "a\ufe0f"
+    },
+    {
+      "id": "latin_base_viet_mark",
+      "kind": "preserve",
+      "text": "q\u0301",
+      "expected_nfc": "q\u0301",
+      "expected_nfd": "q\u0301"
+    },
+    {
+      "id": "standalone_combining",
+      "kind": "preserve",
+      "text": "\u0301",
+      "expected_nfc": "\u0301",
+      "expected_nfd": "\u0301"
+    },
+    {
+      "id": "crlf_between",
+      "kind": "preserve",
+      "text": "a\r\nb",
+      "expected_nfc": "a\r\nb",
+      "expected_nfd": "a\r\nb"
+    },
+    {
+      "id": "mixed_ascii_viet",
+      "kind": "mixed",
+      "text": "hello ti\u1ebfng 123",
+      "expected_nfc": "hello ti\u1ebfng 123",
+      "expected_nfd": "hello tie\u0302\u0301ng 123"
+    },
+    {
+      "id": "mixed_url_az",
+      "kind": "preserve",
+      "text": "https://ponta.dev",
+      "expected_nfc": "https://ponta.dev",
+      "expected_nfd": "https://ponta.dev"
+    },
+    {
+      "id": "mixed_email",
+      "kind": "preserve",
+      "text": "user@example.com",
+      "expected_nfc": "user@example.com",
+      "expected_nfd": "user@example.com"
+    },
+    {
+      "id": "mixed_ipv4",
+      "kind": "preserve",
+      "text": "127.0.0.1",
+      "expected_nfc": "127.0.0.1",
+      "expected_nfd": "127.0.0.1"
+    },
+    {
+      "id": "mixed_emoji_viet",
+      "kind": "mixed",
+      "text": "\ud83d\ude00 ti\u1ebfng \ud83d\ude80",
+      "expected_nfc": "\ud83d\ude00 ti\u1ebfng \ud83d\ude80",
+      "expected_nfd": "\ud83d\ude00 tie\u0302\u0301ng \ud83d\ude80"
+    }
+  ]
+}
