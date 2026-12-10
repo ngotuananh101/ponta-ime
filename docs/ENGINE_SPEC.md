@@ -1,6 +1,6 @@
 # Engine contract
 
-Status: M0 design baseline. M1 implements Unicode primitives only; the event engine, mode handling, history and boundaries below are M3 work. See [Orthography](ORTHOGRAPHY.md), [Input methods](INPUT_METHODS.md), [Decisions](DECISIONS.md), and [Testing](TESTING.md) for fixture formats.
+Status: implemented by the M3 headless core. See [status](STATUS.md) for executed gate evidence. Runtime ownership and delivery obligations are contracts for later milestones, not implemented desktop behavior. See [Orthography](ORTHOGRAPHY.md), [Input methods](INPUT_METHODS.md), [Decisions](DECISIONS.md), and [Testing](TESTING.md) for fixture formats.
 
 ## Workspace and scope
 
@@ -8,7 +8,7 @@ The initial Cargo workspace contains `ponta-core` and `ponta-cli`; dependency di
 
 ## Logical API and transitions
 
-The following names and semantics describe the M3 contract; they are not a promise of an M1 Rust API or serialization layout.
+The logical types are exported by `ponta_core`. These are Rust APIs, not a wire or persistence format. Snapshots and transitions make composition data explicit; their `Debug` output contains metadata only.
 
 - `Engine::new(options)` starts at revision 0 with an empty composition. `snapshot()` is read-only. `handle(event) -> Result<Transition, CoreError>` evaluates one ordered, already-classified logical event. An engine has one writer. Options are typed and fixed for each composition; an explicit change takes effect only at a boundary.
 - `Text` carries the exact UTF-8 spelling of one nonempty UAX #29 extended grapheme cluster (EGC), with no key identity or casing inference. A single translated scalar can be a `Text` event. Do not split supplied multi-scalar text clusters into scalar events; paste/multi-cluster app operations are not fed through `Text`. Interactive dead-key handling belongs to the adapter. If adjacent separately supplied text would join across the raw or rendered tail edge under UAX #29, resolve the existing composition as exact raw and pass the incoming EGC unchanged rather than swallowing it or rewriting the split cluster. This rule does not authorize merging with or editing app-owned text.

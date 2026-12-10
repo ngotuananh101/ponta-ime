@@ -1,6 +1,6 @@
 # Unicode and Vietnamese orthography
 
-M1 covers Unicode recognition and rendering; M2 implements read-only syllable analysis and tone-target selection. Examples involving method commands are M3 contracts, not executed input-method tests. See [status](STATUS.md) for gate evidence.
+M1 covers Unicode recognition and rendering; M2 implements read-only syllable analysis and tone-target selection. M3 uses these APIs to execute the [input-method contracts](INPUT_METHODS.md). See [status](STATUS.md) for test and review evidence.
 
 ## M1: Unicode representation and preservation
 

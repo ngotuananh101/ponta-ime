@@ -1,6 +1,49 @@
 # PontaIME status
 
-**Task 02 — M2 Orthography (2026-12-10):** local headless gate passed for the documented structural inventory. Independent re-review confirmed the blocking fixes and recommended acceptance. Known over-acceptance cases remain documented for follow-up. Scope stops at M2; Task 03 has not started. Task 01 (M0 Foundation and M1 Unicode) remains accepted; its evidence is retained below.
+**Task 03 — M3 Input Methods (2026-12-10): local headless acceptance gate passed.** Independent implementation review found no blocking findings and recommended acceptance. The maintainer accepted the local headless gate; M4 work is tracked separately. Baseline `c65abda` includes the accepted M0–M2 scope. Reverification before M3 source changes used Rust/Cargo `1.98.1`: format, locked offline workspace check and Clippy (all targets), test (63 passed, 0 failed, 0 ignored), release build, and `git diff --check` each exited 0. These results do not verify the new engine or CLI.
+
+**Task 02 — M2 Orthography (2026-12-10):** local headless gate passed for the documented structural inventory. Independent re-review confirmed the blocking fixes and recommended acceptance. Known over-acceptance cases remain documented for follow-up. Task 01 (M0 Foundation and M1 Unicode) remains accepted; its evidence is retained below.
+
+## Task 03 integration evidence (2026-12-10)
+
+- Integrated the logical core (`event.rs`, `engine.rs`, `engine/`) and headless CLI (`src/main.rs`, `src/replay.rs`). No edits to the M1/M2 implementation or historical golden expectations. The core worker encountered an inference timeout after writing the initial implementation; the lead imported its five source files and ran the tests in the primary checkout.
+- A regression reproduced whole-pair repeat erasing an imported horn (`uơww`: expected `ươw`, got `uow`; exit 101). The fix preserves existing horn origins while retaining shared raw ownership. The passing regression also checks that Backspace after `uwow` does not erase the earlier single-horn identity. See [D-019](DECISIONS.md#m3--input-methods-2026-12-10).
+- A second regression reproduced an explicit shape trigger rewriting a supplied NFD vowel in an ambiguous multi-tone composition (`á` + `e\u{0300}` + `e`: expected literal `áe\u{0300}e`, got `áề`; exit 101). The shape now stays literal when it would modify a supplied toned glyph in this state. The regression passes for both methods and checks explicit removal and subsequent Undo.
+- Integrated `convert` returned exact `tiếng Việt` (Telex) and `tiếng` (VNI), exit 0 each. The unchanged v1 replay returned `Passed 41 cases (233 events).` The initial release core unit filter passed 15 tests, before the two targeting regressions brought that suite to 17 M3 engine tests. Coverage includes revision exhaustion, caps, raw ownership, and debug redaction. The separate Unicode oracle test passed 576 combinations (144 glyphs × 2 methods × 2 output forms; one Cargo test).
+- Format, workspace all-target check and Clippy, release build, and diff check exited 0 on the integrated source. The first requested all-target test run exited 101: the three other CLI integration tests passed, while `replay_runs_baseline_and_m3_fixtures` failed because `telex.json` had not yet been integrated. After integrating the QA success and typed-error fixtures, the exact offline and locked offline workspace checks passed (85 Cargo tests, 0 failed, 0 ignored; all 85 also passed in the locked offline release test run and were found by test discovery). Replay passed 36 success cases / 148 events and 7 error cases / 23 events, in addition to the unchanged v1 baseline. The initial v2 replay independently exposed a transcription error in the retained raw prefix for `chuyeenr` (a consumed `e` was omitted); QA corrected it from the authored event sequence without changing any rendered or baseline expectation.
+- Integrated the QA handoff unchanged: 46 explicit transition tests and 7 property tests, plus the two previously imported replay fixtures (all four files verified byte-for-byte). The property campaign compares full transitions and snapshots from two fresh engines at each of 12,000 logical events per method (seed `0x506f_6e74_6149_4d33`, 48,000 engine evaluations across the paired runs). Settings retain the selected method. The QA suites specifically verify that deleting the `ì` from `gif` removes its exclusive tone event, and that VNI `d99` escapes to `d9`. Targeted QA tests exited 0 (53 passed). The workspace-wide requested commands with `CARGO_NET_OFFLINE=true` and the locked offline checks, default/all-target tests, release build/test, discovery and `git diff --check` exited 0. Both debug and release passed **138 tests**, 0 failed, 0 ignored. Replay totals remain **84 cases / 404 events**, separate from the Cargo count.
+- A negative replay regression showed that v1 accepted an extra `raw: null` field (CLI exit 0; test exit 101). A present raw expectation now must be a string; version gating rejects it in v1. The CLI suite (8 tests), CLI Clippy and workspace format check then exited 0. No baseline fixture changed.
+
+### Task 03 contract review
+
+The architect found no public API blocker. The Undo disposition concern (a successful checkpoint revert leaving empty preedit) is unreachable with this revision's operations: every checkpoint has at least one pre-existing glyph, only an escape appends its trigger glyph, and any Backspace clears the checkpoints before another Undo. No public API expansion or change to Undo behavior was made. The later QA handoff covers the missing suites and the raw cap at 1,025 attempts; the engine regression already checks the surviving single-horn identity after `uwow` and Backspace. Fixture-to-core option mappings are documented in [Testing](TESTING.md#m3-executable-transition-fixtures).
+
+The Vietnamese rules specialist reviewed the M2 baseline and independently derived the three deferred traces; all three match the executed v2 replay. The lead checked the design concerns against the integrated source: single-shape targeting uses the shared M2 structure or a unique M2-confirmed candidate, and the horn-pair check analyzes the exact proposed `ươ` spelling and excludes reserved glides. The existing repeat, imported-tone and shared-ownership contracts resolve the history questions without changing the M2 API or spelling table. The specialist ran the 24 M2 tests and an analyzer probe on the baseline, not the integrated engine; this is rules evidence, not the implementation review.
+
+### Independent Task 03 implementation review
+
+The reviewer inspected the integrated core, CLI (including the `raw: null` regression), contracts and test fixtures. In an isolated copy, locked offline workspace tests passed (138 passed, 0 failed, 0 ignored); core release tests, discovery, format, Clippy and release build also exited 0. All three replays matched the lead's 84 cases / 404 events. Additional synthetic probes covered exact raw retention, pruning, Undo disposition, commit boundaries and caps; these were not repository tests, a formal M4 campaign or performance measurements. The reviewer did not run workspace all-target tests or `git diff --check`; the lead ran both as recorded below.
+
+No blocking findings: the reviewer recommended accepting the headless M3 gate after documenting the existing lone supplied-tone placement behavior ([D-020](DECISIONS.md#m3--input-methods-2026-12-10)). The [fixture guide](TESTING.md#m3-executable-transition-fixtures) now records the deliberate replay format allowlist. Potential allocations in grapheme boundary checks and staged composition are deferred to measurement in M4. Undo disposition needs reevaluation if a future semantic operation can remove the entire composition; no current operation can do so. No source or golden expectations changed during review closeout.
+
+### Task 03 quality commands (Linux x86_64)
+
+| Command | Exit | Result |
+|---|---:|---|
+| `rustc --version` / `cargo --version` | 0 / 0 | Both `1.98.1` |
+| `cargo fmt --all -- --check` | 0 | All workspace files formatted |
+| `cargo check --workspace --all-targets` | 0 | Also passed with `--locked --offline` |
+| `cargo clippy --workspace --all-targets -- -D warnings` | 0 | Also passed with `--locked --offline`, no suppressed warnings |
+| `cargo test --workspace --all-targets` | 0 | 138 passed; also passed with `--locked --offline` |
+| `cargo test --workspace --locked --offline` | 0 | 138 passed |
+| `cargo build --workspace --release` | 0 | Also passed with `--locked --offline` |
+| `cargo test --workspace --all-targets --release --locked --offline` | 0 | 138 passed |
+| `cargo test --workspace --locked --offline -- --list` | 0 | 138 discovered |
+| `git diff --check` | 0 | No tracked whitespace errors |
+
+The unlocked commands used `CARGO_NET_OFFLINE=true`. The lockfile differs only by the CLI's edges to the already-locked Serde, Serde JSON and Unicode segmentation packages. The M1/M2 source and the v1 fixture match `c65abda`.
+
+**NOT RUN:** hosted CI, dependency advisory audit, formal M4 corpus/fuzz campaigns and benchmarks. **NOT TESTED / out of scope:** system IME activation, runtime delivery, IBus/Fcitx5, non-preedit, GTK UI and desktop compatibility. D-002 remains a release blocker. No IME installation or system changes were made.
 
 ## Task 02 scope and evidence (2026-12-10)
 
@@ -21,7 +64,7 @@ Verified on Linux x86_64, checkout based on `864c88a`, using the existing local 
 | `cargo test -p ponta-core --release --locked --offline --test orthography_m2 --test orthography_invariants` | 0 | 24 passed with optimization enabled |
 | `git diff --check` | 0 | No whitespace errors in tracked changes |
 
-**NOT RUN:** hosted CI, the formal M4 corpus/fuzz campaigns, dependency advisory audit and benchmarks. **NOT TESTED / out of scope:** Telex/VNI execution, raw/Undo/history, runtime/IBus, non-preedit, GTK UI and real desktop compatibility. No service, system or input-default changes during implementation or verification. License D-002 remains a release blocker.
+**NOT RUN:** hosted CI, the formal M4 corpus/fuzz campaigns, dependency advisory audit and benchmarks. **NOT TESTED / out of scope:** Telex/VNI execution, raw/Undo/history, runtime/IBus, non-preedit, GTK UI and real desktop compatibility. No service, system or input-default changes. No commit or push. License D-002 remains a release blocker.
 
 ### Independent M2 review
 
@@ -66,4 +109,4 @@ A later focused M0 review found unclear Telex example wording, an undocumented f
 - **NOT RUN:** GitHub-hosted CI, benchmarks, fuzz campaigns, and dependency advisory audit. No performance target is reported as measured. Dependency provenance review is not release clearance.
 - **Historical Task 01 limits:** its tests did not exercise orthography, Telex/VNI, runtime delivery, IBus, non-preedit, or the real desktop compatibility matrix. No IME was installed or activated, no system input defaults or services were changed, and no changes were committed or pushed.
 - **Release blocker:** no project license was selected or added; MIT remains a proposal that requires maintainer approval.
-- **Next gate, only on explicit assignment after M2 acceptance:** Task 03 — Telex/VNI and engine transitions, including exact raw restoration and strict resolution. Do not use a tone-target result as proof that a commit or delivery is safe.
+- **Current gate:** Task 03 — local headless gate passed and accepted by the maintainer. The next milestone is Task 04 — core stabilization. Do not use a tone-target result as proof that a commit or delivery is safe.

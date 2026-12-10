@@ -67,13 +67,16 @@ fn rejects_non_utf8_text_without_panicking() {
 }
 
 #[test]
-fn help_describes_only_the_supported_command() {
+fn help_describes_supported_commands() {
     let output = run(&["--help"]);
     assert!(output.status.success());
     assert!(output.stderr.is_empty());
-    assert!(
-        String::from_utf8(output.stdout)
-            .unwrap()
-            .contains("unicode <nfc|nfd> <text>")
-    );
+    let help = String::from_utf8(output.stdout).unwrap();
+    for command in [
+        "unicode <nfc|nfd> <text>",
+        "convert --method <telex|vni> <text>",
+        "replay --fixture <path>",
+    ] {
+        assert!(help.contains(command), "missing {command}");
+    }
 }

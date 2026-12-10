@@ -19,6 +19,9 @@ name = "ponta-cli"
 version = "0.1.0"
 dependencies = [
  "ponta-core",
+ "serde",
+ "serde_json",
+ "unicode-segmentation",
 ]
 
 [[package]]

@@ -1,0 +1,896 @@
+{
+  "schema_version": 2,
+  "fixture": "telex",
+  "cases": [
+    {
+      "id": "telex_nguyeenx_deferred",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "n"},
+        {"kind": "text", "text": "g"},
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "y"},
+        {"kind": "text", "text": "e"},
+        {"kind": "text", "text": "e"},
+        {"kind": "text", "text": "n"},
+        {"kind": "text", "text": "x"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "n", "commit": null, "consumed": true, "raw": "n"},
+        {"revision": 2, "composition": "ng", "commit": null, "consumed": true, "raw": "ng"},
+        {"revision": 3, "composition": "ngu", "commit": null, "consumed": true, "raw": "ngu"},
+        {"revision": 4, "composition": "nguy", "commit": null, "consumed": true, "raw": "nguy"},
+        {"revision": 5, "composition": "nguye", "commit": null, "consumed": true, "raw": "nguye"},
+        {"revision": 6, "composition": "nguyê", "commit": null, "consumed": true, "raw": "nguyee"},
+        {"revision": 7, "composition": "nguyên", "commit": null, "consumed": true, "raw": "nguyeen"},
+        {"revision": 8, "composition": "nguyễn", "commit": null, "consumed": true, "raw": "nguyeenx"}
+      ],
+      "expected_final": {"preedit": "nguyễn", "delivered": []}
+    },
+    {
+      "id": "telex_chuyeenr_deferred",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "c"},
+        {"kind": "text", "text": "h"},
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "y"},
+        {"kind": "text", "text": "e"},
+        {"kind": "text", "text": "e"},
+        {"kind": "text", "text": "n"},
+        {"kind": "text", "text": "r"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "c", "commit": null, "consumed": true, "raw": "c"},
+        {"revision": 2, "composition": "ch", "commit": null, "consumed": true, "raw": "ch"},
+        {"revision": 3, "composition": "chu", "commit": null, "consumed": true, "raw": "chu"},
+        {"revision": 4, "composition": "chuy", "commit": null, "consumed": true, "raw": "chuy"},
+        {"revision": 5, "composition": "chuye", "commit": null, "consumed": true, "raw": "chuye"},
+        {"revision": 6, "composition": "chuyê", "commit": null, "consumed": true, "raw": "chuyee"},
+        {"revision": 7, "composition": "chuyên", "commit": null, "consumed": true, "raw": "chuyeen"},
+        {"revision": 8, "composition": "chuyển", "commit": null, "consumed": true, "raw": "chuyeenr"}
+      ],
+      "expected_final": {"preedit": "chuyển", "delivered": []}
+    },
+    {
+      "id": "telex_dd_strict_raw_deferred",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "StrictStructure",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "D"},
+        {"kind": "text", "text": "D"},
+        {"kind": "control", "control": "commit"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "D", "commit": null, "consumed": true, "raw": "D"},
+        {"revision": 2, "composition": "Đ", "commit": null, "consumed": true, "raw": "DD"},
+        {"revision": 3, "composition": "", "commit": "DD", "consumed": true, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [{"kind": "commit", "text": "DD"}]
+      }
+    },
+    {
+      "id": "telex_as_space_fresh_command",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": " "},
+        {"kind": "text", "text": "f"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "", "commit": "á", "consumed": false, "raw": ""},
+        {"revision": 4, "composition": "f", "commit": null, "consumed": true, "raw": "f"}
+      ],
+      "expected_final": {
+        "preedit": "f",
+        "delivered": [
+          {"kind": "commit", "text": "á"},
+          {"kind": "pass", "text": " "}
+        ]
+      }
+    },
+    {
+      "id": "telex_commit_trace_empty",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "control", "control": "commit"},
+        {"kind": "control", "control": "commit"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "", "commit": "á", "consumed": true, "raw": ""},
+        {"revision": 4, "composition": "", "commit": null, "consumed": true, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [{"kind": "commit", "text": "á"}]
+      }
+    },
+    {
+      "id": "telex_hoafn_tone_after_coda",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "h"},
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "f"},
+        {"kind": "text", "text": "n"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "h", "commit": null, "consumed": true, "raw": "h"},
+        {"revision": 2, "composition": "ho", "commit": null, "consumed": true, "raw": "ho"},
+        {"revision": 3, "composition": "hoa", "commit": null, "consumed": true, "raw": "hoa"},
+        {"revision": 4, "composition": "hòa", "commit": null, "consumed": true, "raw": "hoaf"},
+        {"revision": 5, "composition": "hoàn", "commit": null, "consumed": true, "raw": "hoafn"}
+      ],
+      "expected_final": {"preedit": "hoàn", "delivered": []}
+    },
+    {
+      "id": "telex_hoanf_tone_before_coda",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "h"},
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "n"},
+        {"kind": "text", "text": "f"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "h", "commit": null, "consumed": true, "raw": "h"},
+        {"revision": 2, "composition": "ho", "commit": null, "consumed": true, "raw": "ho"},
+        {"revision": 3, "composition": "hoa", "commit": null, "consumed": true, "raw": "hoa"},
+        {"revision": 4, "composition": "hoan", "commit": null, "consumed": true, "raw": "hoan"},
+        {"revision": 5, "composition": "hoàn", "commit": null, "consumed": true, "raw": "hoanf"}
+      ],
+      "expected_final": {"preedit": "hoàn", "delivered": []}
+    },
+    {
+      "id": "telex_hoaf_policy_b",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "second_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "h"},
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "f"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "h", "commit": null, "consumed": true, "raw": "h"},
+        {"revision": 2, "composition": "ho", "commit": null, "consumed": true, "raw": "ho"},
+        {"revision": 3, "composition": "hoa", "commit": null, "consumed": true, "raw": "hoa"},
+        {"revision": 4, "composition": "hoà", "commit": null, "consumed": true, "raw": "hoaf"}
+      ],
+      "expected_final": {"preedit": "hoà", "delivered": []}
+    },
+    {
+      "id": "telex_asff_escape_no_resurrect",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": "f"},
+        {"kind": "text", "text": "f"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "à", "commit": null, "consumed": true, "raw": "asf"},
+        {"revision": 4, "composition": "af", "commit": null, "consumed": true, "raw": "asff"}
+      ],
+      "expected_final": {"preedit": "af", "delivered": []}
+    },
+    {
+      "id": "telex_aasA_clear_circumflex_keep_acute",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": "A"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "â", "commit": null, "consumed": true, "raw": "aa"},
+        {"revision": 3, "composition": "ấ", "commit": null, "consumed": true, "raw": "aas"},
+        {"revision": 4, "composition": "áA", "commit": null, "consumed": true, "raw": "aasA"}
+      ],
+      "expected_final": {"preedit": "áA", "delivered": []}
+    },
+    {
+      "id": "telex_uoww_pair_escape",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "w"},
+        {"kind": "text", "text": "w"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "u", "commit": null, "consumed": true, "raw": "u"},
+        {"revision": 2, "composition": "uo", "commit": null, "consumed": true, "raw": "uo"},
+        {"revision": 3, "composition": "ươ", "commit": null, "consumed": true, "raw": "uow"},
+        {"revision": 4, "composition": "uow", "commit": null, "consumed": true, "raw": "uoww"}
+      ],
+      "expected_final": {"preedit": "uow", "delivered": []}
+    },
+    {
+      "id": "telex_uwow_extend_single_horn",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "w"},
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "w"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "u", "commit": null, "consumed": true, "raw": "u"},
+        {"revision": 2, "composition": "ư", "commit": null, "consumed": true, "raw": "uw"},
+        {"revision": 3, "composition": "ưo", "commit": null, "consumed": true, "raw": "uwo"},
+        {"revision": 4, "composition": "ươ", "commit": null, "consumed": true, "raw": "uwow"}
+      ],
+      "expected_final": {"preedit": "ươ", "delivered": []}
+    },
+    {
+      "id": "telex_uwow_undo",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "w"},
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "w"},
+        {"kind": "control", "control": "undo"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "u", "commit": null, "consumed": true, "raw": "u"},
+        {"revision": 2, "composition": "ư", "commit": null, "consumed": true, "raw": "uw"},
+        {"revision": 3, "composition": "ưo", "commit": null, "consumed": true, "raw": "uwo"},
+        {"revision": 4, "composition": "ươ", "commit": null, "consumed": true, "raw": "uwow"},
+        {"revision": 5, "composition": "ưo", "commit": null, "consumed": true, "raw": "uwo"}
+      ],
+      "expected_final": {"preedit": "ưo", "delivered": []}
+    },
+    {
+      "id": "telex_quw_reserved_glide_literal",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "q"},
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "w"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "q", "commit": null, "consumed": true, "raw": "q"},
+        {"revision": 2, "composition": "qu", "commit": null, "consumed": true, "raw": "qu"},
+        {"revision": 3, "composition": "quw", "commit": null, "consumed": true, "raw": "quw"}
+      ],
+      "expected_final": {"preedit": "quw", "delivered": []}
+    },
+    {
+      "id": "telex_aaw_conflicting_shape_literal",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "w"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "â", "commit": null, "consumed": true, "raw": "aa"},
+        {"revision": 3, "composition": "âw", "commit": null, "consumed": true, "raw": "aaw"}
+      ],
+      "expected_final": {"preedit": "âw", "delivered": []}
+    },
+    {
+      "id": "telex_quyts",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "q"},
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "y"},
+        {"kind": "text", "text": "t"},
+        {"kind": "text", "text": "s"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "q", "commit": null, "consumed": true, "raw": "q"},
+        {"revision": 2, "composition": "qu", "commit": null, "consumed": true, "raw": "qu"},
+        {"revision": 3, "composition": "quy", "commit": null, "consumed": true, "raw": "quy"},
+        {"revision": 4, "composition": "quyt", "commit": null, "consumed": true, "raw": "quyt"},
+        {"revision": 5, "composition": "quýt", "commit": null, "consumed": true, "raw": "quyts"}
+      ],
+      "expected_final": {"preedit": "quýt", "delivered": []}
+    },
+    {
+      "id": "telex_gifa_tone_relocates_to_nucleus",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "g"},
+        {"kind": "text", "text": "i"},
+        {"kind": "text", "text": "f"},
+        {"kind": "text", "text": "a"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "g", "commit": null, "consumed": true, "raw": "g"},
+        {"revision": 2, "composition": "gi", "commit": null, "consumed": true, "raw": "gi"},
+        {"revision": 3, "composition": "gì", "commit": null, "consumed": true, "raw": "gif"},
+        {"revision": 4, "composition": "già", "commit": null, "consumed": true, "raw": "gifa"}
+      ],
+      "expected_final": {"preedit": "già", "delivered": []}
+    },
+    {
+      "id": "telex_ddaajz_then_s",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "d"},
+        {"kind": "text", "text": "d"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "j"},
+        {"kind": "text", "text": "z"},
+        {"kind": "text", "text": "s"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "d", "commit": null, "consumed": true, "raw": "d"},
+        {"revision": 2, "composition": "đ", "commit": null, "consumed": true, "raw": "dd"},
+        {"revision": 3, "composition": "đa", "commit": null, "consumed": true, "raw": "dda"},
+        {"revision": 4, "composition": "đâ", "commit": null, "consumed": true, "raw": "ddaa"},
+        {"revision": 5, "composition": "đậ", "commit": null, "consumed": true, "raw": "ddaaj"},
+        {"revision": 6, "composition": "da", "commit": null, "consumed": true, "raw": "ddaajz"},
+        {"revision": 7, "composition": "dá", "commit": null, "consumed": true, "raw": "ddaajzs"}
+      ],
+      "expected_final": {"preedit": "dá", "delivered": []}
+    },
+    {
+      "id": "telex_digit_blocks_commands",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "1"},
+        {"kind": "text", "text": "s"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "a1", "commit": null, "consumed": true, "raw": "a1"},
+        {"revision": 3, "composition": "a1s", "commit": null, "consumed": true, "raw": "a1s"}
+      ],
+      "expected_final": {"preedit": "a1s", "delivered": []}
+    },
+    {
+      "id": "telex_boundary_external",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "m"},
+        {"kind": "text", "text": "u"},
+        {"kind": "text", "text": "a"},
+        {"kind": "control", "control": "boundary", "external": true}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "m", "commit": null, "consumed": true, "raw": "m"},
+        {"revision": 2, "composition": "mu", "commit": null, "consumed": true, "raw": "mu"},
+        {"revision": 3, "composition": "mua", "commit": null, "consumed": true, "raw": "mua"},
+        {"revision": 4, "composition": "", "commit": "mua", "consumed": false, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [
+          {"kind": "commit", "text": "mua"},
+          {"kind": "pass_control", "control": "boundary"}
+        ]
+      }
+    },
+    {
+      "id": "telex_crlf_boundary",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "\r\n"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "", "commit": "a", "consumed": false, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [
+          {"kind": "commit", "text": "a"},
+          {"kind": "pass", "text": "\r\n"}
+        ]
+      }
+    },
+    {
+      "id": "telex_set_mode_english_after_tone",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "set_mode", "mode": "English"},
+        {"kind": "text", "text": "x"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "", "commit": "á", "consumed": true, "raw": ""},
+        {"revision": 4, "composition": "", "commit": null, "consumed": false, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [
+          {"kind": "commit", "text": "á"},
+          {"kind": "pass", "text": "x"}
+        ]
+      }
+    },
+    {
+      "id": "telex_set_options_strict_raw_commit",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "StrictStructure",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "D"},
+        {"kind": "text", "text": "D"},
+        {
+          "kind": "set_options",
+          "mode": "Vietnamese",
+          "input_method": "telex",
+          "options": {
+            "validation": "FreeMarking",
+            "tone_policy": "first_on_open_oa_oe_uy",
+            "output_normalization": "nfc"
+          }
+        }
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "D", "commit": null, "consumed": true, "raw": "D"},
+        {"revision": 2, "composition": "Đ", "commit": null, "consumed": true, "raw": "DD"},
+        {"revision": 3, "composition": "", "commit": "DD", "consumed": true, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [{"kind": "commit", "text": "DD"}]
+      }
+    },
+    {
+      "id": "telex_set_mode_same_is_noop",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "set_mode", "mode": "Vietnamese"},
+        {"kind": "text", "text": "s"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 3, "composition": "á", "commit": null, "consumed": true, "raw": "as"}
+      ],
+      "expected_final": {"preedit": "á", "delivered": []}
+    },
+    {
+      "id": "telex_cross_event_join_passes_mark",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": "́"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "", "commit": "as", "consumed": false, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [
+          {"kind": "commit", "text": "as"},
+          {"kind": "pass", "text": "́"}
+        ]
+      }
+    },
+    {
+      "id": "telex_imported_nfd_commit",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "á"},
+        {"kind": "control", "control": "commit"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "á", "commit": null, "consumed": true, "raw": "á"},
+        {"revision": 2, "composition": "", "commit": "á", "consumed": true, "raw": ""}
+      ],
+      "expected_final": {
+        "preedit": "",
+        "delivered": [{"kind": "commit", "text": "á"}]
+      }
+    },
+    {
+      "id": "telex_imported_acute_s_is_literal",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "á"},
+        {"kind": "text", "text": "s"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "á", "commit": null, "consumed": true, "raw": "á"},
+        {"revision": 2, "composition": "ás", "commit": null, "consumed": true, "raw": "ás"}
+      ],
+      "expected_final": {"preedit": "ás", "delivered": []}
+    },
+    {
+      "id": "telex_as_undo_then_f",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "control", "control": "undo"},
+        {"kind": "text", "text": "f"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 4, "composition": "à", "commit": null, "consumed": true, "raw": "af"}
+      ],
+      "expected_final": {"preedit": "à", "delivered": []}
+    },
+    {
+      "id": "telex_escape_undo_restores_tone",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": "s"},
+        {"kind": "control", "control": "undo"},
+        {"kind": "text", "text": "f"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "as", "commit": null, "consumed": true, "raw": "ass"},
+        {"revision": 4, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 5, "composition": "à", "commit": null, "consumed": true, "raw": "asf"}
+      ],
+      "expected_final": {"preedit": "à", "delivered": []}
+    },
+    {
+      "id": "telex_escape_locked_undo_keeps_literal",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": "S"},
+        {"kind": "text", "text": "f"},
+        {"kind": "control", "control": "undo"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "aS", "commit": null, "consumed": true, "raw": "asS"},
+        {"revision": 4, "composition": "aSf", "commit": null, "consumed": true, "raw": "asSf"},
+        {"revision": 5, "composition": "áf", "commit": null, "consumed": true, "raw": "asf"}
+      ],
+      "expected_final": {"preedit": "áf", "delivered": []}
+    },
+    {
+      "id": "telex_restore_raw",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "control", "control": "restore_raw"},
+        {"kind": "text", "text": "f"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "", "commit": "as", "consumed": true, "raw": ""},
+        {"revision": 4, "composition": "f", "commit": null, "consumed": true, "raw": "f"}
+      ],
+      "expected_final": {
+        "preedit": "f",
+        "delivered": [{"kind": "commit", "text": "as"}]
+      }
+    },
+    {
+      "id": "telex_cancel_discards_preedit",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "control", "control": "cancel"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "", "commit": null, "consumed": true, "raw": ""}
+      ],
+      "expected_final": {"preedit": "", "delivered": []}
+    },
+    {
+      "id": "telex_hoasfn_backspace_relocates_back",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "h"},
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": "f"},
+        {"kind": "text", "text": "n"},
+        {"kind": "control", "control": "backspace"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "h", "commit": null, "consumed": true, "raw": "h"},
+        {"revision": 2, "composition": "ho", "commit": null, "consumed": true, "raw": "ho"},
+        {"revision": 3, "composition": "hoa", "commit": null, "consumed": true, "raw": "hoa"},
+        {"revision": 4, "composition": "hóa", "commit": null, "consumed": true, "raw": "hoas"},
+        {"revision": 5, "composition": "hòa", "commit": null, "consumed": true, "raw": "hoasf"},
+        {"revision": 6, "composition": "hoàn", "commit": null, "consumed": true, "raw": "hoasfn"},
+        {"revision": 7, "composition": "hòa", "commit": null, "consumed": true, "raw": "hoasf"}
+      ],
+      "expected_final": {"preedit": "hòa", "delivered": []}
+    },
+    {
+      "id": "telex_os_a_policy_b_backspace",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "second_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "o"},
+        {"kind": "text", "text": "s"},
+        {"kind": "text", "text": "a"},
+        {"kind": "control", "control": "backspace"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "o", "commit": null, "consumed": true, "raw": "o"},
+        {"revision": 2, "composition": "ó", "commit": null, "consumed": true, "raw": "os"},
+        {"revision": 3, "composition": "oá", "commit": null, "consumed": true, "raw": "osa"},
+        {"revision": 4, "composition": "o", "commit": null, "consumed": true, "raw": "o"}
+      ],
+      "expected_final": {"preedit": "o", "delivered": []}
+    },
+    {
+      "id": "telex_imported_grave_policy_b_backspace",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "second_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "ò"},
+        {"kind": "text", "text": "a"},
+        {"kind": "control", "control": "backspace"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "ò", "commit": null, "consumed": true, "raw": "ò"},
+        {"revision": 2, "composition": "oà", "commit": null, "consumed": true, "raw": "òa"},
+        {"revision": 3, "composition": "o", "commit": null, "consumed": true, "raw": "ò"}
+      ],
+      "expected_final": {"preedit": "o", "delivered": []}
+    },
+    {
+      "id": "telex_backspace_clears_tone_host",
+      "mode": "Vietnamese",
+      "input_method": "telex",
+      "options": {
+        "validation": "FreeMarking",
+        "tone_policy": "first_on_open_oa_oe_uy",
+        "output_normalization": "nfc"
+      },
+      "events": [
+        {"kind": "text", "text": "a"},
+        {"kind": "text", "text": "s"},
+        {"kind": "control", "control": "backspace"}
+      ],
+      "expected_steps": [
+        {"revision": 1, "composition": "a", "commit": null, "consumed": true, "raw": "a"},
+        {"revision": 2, "composition": "á", "commit": null, "consumed": true, "raw": "as"},
+        {"revision": 3, "composition": "", "commit": null, "consumed": true, "raw": ""}
+      ],
+      "expected_final": {"preedit": "", "delivered": []}
+    }
+  ]
+}

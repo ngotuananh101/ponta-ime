@@ -1,33 +1,93 @@
 #![forbid(unsafe_code)]
 
-use std::{env, io, io::Write, process::ExitCode};
+mod replay;
 
-use ponta_core::unicode::{Normalization, normalize_vietnamese};
+use std::{env, ffi::OsStr, fs, io, io::Write, process::ExitCode};
+
+use ponta_core::{
+    CoreError, Decision, Engine, Event, InputMethod, Options,
+    unicode::{Normalization, normalize_vietnamese},
+};
+use unicode_segmentation::UnicodeSegmentation;
 
 const USAGE: &str = "Usage: ponta-cli unicode <nfc|nfd> <text>\n\
-    Normalize recognized Vietnamese glyphs only. Other text is unchanged.\n";
+    \x20      ponta-cli convert --method <telex|vni> <text>\n\
+    \x20      ponta-cli replay --fixture <path>\n";
 
 fn main() -> ExitCode {
     let args: Vec<_> = env::args_os().skip(1).collect();
-    if matches!(args.as_slice(), [flag] if flag == "--help" || flag == "-h") {
-        return write_output(USAGE);
+    match args.as_slice() {
+        [flag] if flag == "--help" || flag == "-h" => write_output(USAGE),
+        [command, form, text] if command == "unicode" => {
+            let form = match form.to_str() {
+                Some("nfc") => Normalization::Nfc,
+                Some("nfd") => Normalization::Nfd,
+                _ => return usage_error(),
+            };
+            with_text(text, |text| write_output(&normalize_vietnamese(text, form)))
+        }
+        [command, flag, method, text] if command == "convert" && flag == "--method" => {
+            let method = match method.to_str() {
+                Some("telex") => InputMethod::Telex,
+                Some("vni") => InputMethod::Vni,
+                _ => return usage_error(),
+            };
+            with_text(text, |text| match convert(method, text) {
+                Ok(output) => write_output(&output),
+                Err(error) => {
+                    eprintln!("Error: {error}.");
+                    ExitCode::FAILURE
+                }
+            })
+        }
+        [command, flag, path] if command == "replay" && flag == "--fixture" => {
+            let Ok(input) = fs::read_to_string(path) else {
+                eprintln!("Error: could not read UTF-8 fixture.");
+                return ExitCode::FAILURE;
+            };
+            match replay::run(&input) {
+                Ok(report) => write_output(&format!(
+                    "Passed {} cases ({} events).\n",
+                    report.cases, report.events
+                )),
+                Err(error) => {
+                    eprintln!("Error: {error}.");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        _ => usage_error(),
     }
-    let [command, form, text] = args.as_slice() else {
-        return usage_error();
-    };
-    if command != "unicode" {
-        return usage_error();
-    }
-    let form = match form.to_str() {
-        Some("nfc") => Normalization::Nfc,
-        Some("nfd") => Normalization::Nfd,
-        _ => return usage_error(),
-    };
-    let Some(text) = text.to_str() else {
+}
+
+fn with_text(text: &OsStr, action: impl FnOnce(&str) -> ExitCode) -> ExitCode {
+    if let Some(text) = text.to_str() {
+        action(text)
+    } else {
         eprintln!("Error: text must be valid UTF-8.");
-        return ExitCode::from(2);
-    };
-    write_output(&normalize_vietnamese(text, form))
+        ExitCode::from(2)
+    }
+}
+
+fn convert(input_method: InputMethod, text: &str) -> Result<String, CoreError> {
+    let mut engine = Engine::new(Options {
+        input_method,
+        ..Options::default()
+    });
+    let mut output = String::with_capacity(text.len());
+    for cluster in text.graphemes(true) {
+        let transition = engine.handle(Event::Text(cluster))?;
+        if let Some(committed) = transition.committed {
+            output.push_str(&committed);
+        }
+        if transition.decision == Decision::PassThrough {
+            output.push_str(cluster);
+        }
+    }
+    if let Some(committed) = engine.handle(Event::Commit)?.committed {
+        output.push_str(&committed);
+    }
+    Ok(output)
 }
 
 fn usage_error() -> ExitCode {
