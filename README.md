@@ -1,6 +1,6 @@
 # PontaIME
 
-PontaIME is an independent, offline Vietnamese input method in development. Task 01 delivers the Rust workspace and Vietnamese Unicode layer, not a desktop IME. It does not interpret Telex or VNI keys, predict words, or collect typed content.
+PontaIME is an independent, offline Vietnamese input method in development. The Rust workspace provides Vietnamese Unicode primitives and [orthographic analysis](docs/ORTHOGRAPHY.md), not a desktop IME. It does not yet interpret Telex or VNI keys and does not predict words or collect typed content.
 
 ## Try the Unicode CLI
 

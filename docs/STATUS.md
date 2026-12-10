@@ -1,8 +1,33 @@
 # PontaIME status
 
-**Task 01 — M0 Foundation and M1 Unicode (2026-12-09):** local implementation and tests passed. The independent integrated re-review accepted the M0 fixture and M1 code changes. A pre-existing project permission setting remains an open handoff blocker (see below). Task 02 (M2 Orthography) has not started.
+**Task 02 — M2 Orthography (2026-12-10):** local headless gate passed for the documented structural inventory. Independent re-review confirmed the blocking fixes and recommended acceptance. Known over-acceptance cases remain documented for follow-up. Scope stops at M2; Task 03 has not started. Task 01 (M0 Foundation and M1 Unicode) remains accepted; its evidence is retained below.
 
-## Scope delivered
+## Task 02 scope and evidence (2026-12-10)
+
+- `ponta-core` now exposes read-only EGC-indexed onset/medial/nucleus/coda analysis, `CompleteValid` / `PrefixPossible` / `Invalid`, checked finals, `gi/qu`, and policy-specific tone targets. See the [rule inventory and provenance](ORTHOGRAPHY.md#m2-implementation-and-table-provenance) and [D-015/D-016](DECISIONS.md#m2--orthography-2026-12-10). No CLI behavior, dependencies, existing M0 fixtures or delivery code changed.
+- Independent QA supplied 12 synthetic goldens; the lead suite now includes 12 additional tests for orthography invariants and review regressions. On the API scaffold, the QA suite exited 101 (2 passed, 10 failed) and the then-seven lead tests exited 101 (1 passed, 6 failed). The first integrated run identified a missing shared-`i` rime for `giếng` and exposed two expectation issues: `huên` is a prefix of `huênh` (use `huêm` for the negative case), and `ab` is invalid in both policies but eligible for the documented sole-vowel fallback in `FreeMarking`. The strict `ab` expectation remains no target. The initial Clippy run rejected an unnecessary closure (`bool::then`); it now uses `then_some` without suppressions.
+- A further regression run exited 101 (5 passed, 2 failed) for omitted `oăm` and invalid `c` + written medial combinations. The table now allows `oăm` and requires `qu` for the `c` + onglide spelling; the targeted rerun exited 0. Checks also cover consensus when provisional ranges differ, canonical variants, and the exact 256-EGC limit.
+
+Verified on Linux x86_64, checkout based on `864c88a`, using the existing local cache:
+
+| Command | Exit | Result |
+|---|---:|---|
+| `rustc --version` / `cargo --version` | 0 / 0 | Both `1.98.1` |
+| `cargo fmt --all -- --check` | 0 | Format check passed |
+| `cargo clippy --workspace --all-targets --locked --offline -- -D warnings` | 0 | No warnings |
+| `cargo test --workspace --locked --offline` | 0 | 63 passed (39 M0/M1 + 24 M2), 0 failed, 0 ignored |
+| `cargo build --workspace --release --locked --offline` | 0 | Release workspace built |
+| `cargo test --workspace --locked --offline -- --list` | 0 | 63 tests discovered |
+| `cargo test -p ponta-core --release --locked --offline --test orthography_m2 --test orthography_invariants` | 0 | 24 passed with optimization enabled |
+| `git diff --check` | 0 | No whitespace errors in tracked changes |
+
+**NOT RUN:** hosted CI, the formal M4 corpus/fuzz campaigns, dependency advisory audit and benchmarks. **NOT TESTED / out of scope:** Telex/VNI execution, raw/Undo/history, runtime/IBus, non-preedit, GTK UI and real desktop compatibility. No service, system or input-default changes during implementation or verification. License D-002 remains a release blocker.
+
+### Independent M2 review
+
+The reviewer confirmed the sole-vowel fallback contract and the existing `c` + onglide and `oăm` fixes. The review blocked on excessive labial/`g`/`gi` onglide combinations and `qu` with multi-letter `i` rimes, and noted initial `y` with a consonant coda and the undefined empty-unit result. Three regressions reproduced these issues (exit 101, 9 passed, 3 failed). The parser now constrains those onset/rime combinations, retains documented spelling exceptions, and treats empty input as `Invalid`. `buy` is a prefix of the licensed `buýt` structure, not complete; `guơ` is recoverable only through the non-medial `ươ` spelling. Both M2 suites passed after the fixes (exit 0, 24 passed). The focused independent re-review reran them (exit 0, 24 passed), as well as all `ponta-core` tests (exit 0, 59 passed), format and core Clippy (exit 0 each). Auxiliary probes reported no out-of-range targets, invalid units with structures, or complete units without a target in 252,936 enumerated forms and 200,000 synthetic strings. These are review probes, not repository test counts or M4 evidence. The reviewer recommended acceptance with non-blocking spelling-table gaps after `qu` and `gi`; the [orthography scope](ORTHOGRAPHY.md#m2-implementation-and-table-provenance) records examples and follow-up. No code was changed after the accepted review snapshot.
+
+## Task 01 scope delivered
 
 - **M0:** minimal `ponta-core` and `ponta-cli` workspace, Rust/MSRV `1.98.1`, `Cargo.lock`, headless CI workflow, and engine contracts in [Decisions](DECISIONS.md), [Engine spec](ENGINE_SPEC.md), [Orthography](ORTHOGRAPHY.md), and [Input methods](INPUT_METHODS.md). [Dependencies](DEPENDENCIES.md) records versions, purpose, and provenance.
 - **M1:** safe, deterministic recognition and NFC/NFD rendering of complete Vietnamese extended grapheme clusters. The typed model supports all 144 valid vowel combinations and distinct `đ`/`Đ`. Unsupported clusters are copied byte-for-byte; the whole output is not guaranteed to be in NFC or NFD. The headless `ponta-cli unicode <nfc|nfd> <text>` command exercises that implementation.
@@ -36,9 +61,9 @@ A later focused M0 review found unclear Telex example wording, an undocumented f
 
 ## Limits and follow-up
 
-- **Open handoff blocker (pre-existing):** `.claude/settings.json` in the baseline and working tree sets the default to `bypassPermissions`, contrary to `CLAUDE.md` and the handoff description in `README_CLAUDE.md`. This repository setting was not changed in Task 01. Restore normal prompts with explicit maintainer approval before the next coding-agent task. This finding concerns project configuration, not the Unicode runtime or the local test results.
+- **Resolved handoff question (2026-12-09):** the maintainer explicitly confirmed the existing `bypassPermissions` project default. `.claude/settings.json` is unchanged. This is not a milestone blocker and grants no product, system or tool-denial exception.
 
 - **NOT RUN:** GitHub-hosted CI, benchmarks, fuzz campaigns, and dependency advisory audit. No performance target is reported as measured. Dependency provenance review is not release clearance.
-- **NOT TESTED / out of scope:** Telex/VNI execution, orthography, runtime delivery, IBus, non-preedit, and the real desktop compatibility matrix. No IME was installed or activated, no system input defaults or services were changed, and no changes were committed or pushed.
+- **Historical Task 01 limits:** its tests did not exercise orthography, Telex/VNI, runtime delivery, IBus, non-preedit, or the real desktop compatibility matrix. No IME was installed or activated, no system input defaults or services were changed, and no changes were committed or pushed.
 - **Release blocker:** no project license was selected or added; MIT remains a proposal that requires maintainer approval.
-- **Next gate, only on request:** Task 02 — orthography tables with provenance, prefix/complete/invalid analysis, and independent tone-placement fixtures. Before starting, re-run the locked workspace gate and verify the tracked fixtures and branch against this evidence.
+- **Next gate, only on explicit assignment after M2 acceptance:** Task 03 — Telex/VNI and engine transitions, including exact raw restoration and strict resolution. Do not use a tone-target result as proof that a commit or delivery is safe.

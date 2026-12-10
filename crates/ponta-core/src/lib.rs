@@ -1,8 +1,9 @@
 #![forbid(unsafe_code)]
 
-//! PontaIME's platform-independent Vietnamese Unicode layer.
+//! PontaIME's platform-independent Vietnamese Unicode and orthography primitives.
 //!
-//! Provides the glyph model and NFC/NFD rendering for recognized clusters.
-//! It does not implement input methods, syllable rules, or delivery.
+//! Provides glyph recognition/rendering, syllable analysis and tone-target
+//! selection. It does not implement input methods or delivery.
 
+pub mod orthography;
 pub mod unicode;

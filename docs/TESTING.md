@@ -21,6 +21,10 @@ The handoff's `expected_commit` and `expected_consumed` correspond to `expected_
 
 Write fixtures using synthetic input only. Do not record app text, keys, surrounding text, or sensitive-field output. Keep expectations separate from the implementation and retain regression fixtures after fixing the relevant code.
 
+## M2 orthography checks
+
+Run `cargo test -p ponta-core --locked --offline --test orthography_m2 --test orthography_invariants`. The independent QA goldens assert hand-authored statuses, layout and tone targets against the public analyzer; the regression suite adds boundary, rime and onset-spelling cases. Neither suite takes its expected values from the production tables. Coverage includes NFC/NFD, complete versus recoverable spelling, invalid inputs, both tone policies, and free versus strict target eligibility. Results and any corrections to the QA expectations are recorded in [status](STATUS.md) and [decisions](DECISIONS.md).
+
 ## Later gates
 
-M2 adds syllable and tone-placement goldens; M3 executes transition goldens including intermediate output, commit order, pass-through, revisions, history, and limits. M4 measures core behavior and adds corpus/fuzz coverage. Runtime fault injection is M5, and real desktop compatibility is M7; neither workspace results nor mocked delivery imply desktop compatibility. Do not interpret performance targets as measurements.
+M3 executes transition goldens including intermediate output, commit order, pass-through, revisions, history, and limits. M4 measures core behavior and adds corpus/fuzz coverage. Runtime fault injection is M5, and real desktop compatibility is M7; neither workspace results nor mocked delivery imply desktop compatibility. Do not interpret performance targets as measurements.

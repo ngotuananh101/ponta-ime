@@ -1,6 +1,6 @@
 # Decision records
 
-These are the M0 Task 01 design decisions. Design acceptance does not imply implementation or test acceptance. See [Roadmap](ROADMAP.md) for gates.
+The original M0 Task 01 design decisions remain in force. M2 decisions are recorded separately below. Design acceptance does not imply implementation or test acceptance. See [Roadmap](ROADMAP.md) for gates.
 
 | ID | Status | Decision and rationale |
 |---|---|---|
@@ -21,6 +21,11 @@ Use synthetic input only. [Testing](TESTING.md) owns the fixture formats and run
 
 ## Open evidence and approvals
 
-- Before M2 accepts its gate, build and independently check complete structural tables and source provenance. Missing or ambiguous structural cases are literal/no-relocation per policy, not a reason to add dictionary guesses. Before M3 accepts its gate, verify provenance edits, undo after literals/escape, strict raw resolution, and both caps in an executable runner. No M2/M3 evidence is claimed here.
+- Before M3 accepts its gate, verify provenance edits, undo after literals/escape, strict raw resolution, and both caps in an executable runner. Missing or ambiguous structural cases remain literal/no-relocation per policy, not a reason to add dictionary guesses. See [status](STATUS.md) for M2 evidence.
 - The runtime must establish ordered delivery, owned-span and focus/epoch evidence, and resolve close/reset semantics with the actual framework. AltGr, dead keys, CR/LF transport, non-preedit and real desktop compatibility remain unverified. Cross-event join handling does not promise that app-rendered text will join across delivery boundaries.
 - Release license requires the maintainer. Lead owns integration evidence, dependency/version choices, fixture schema and any revisions to shared contracts. Do not start another milestone without the corresponding gate and explicit scope.
+
+## M2 — Orthography (2026-12-10)
+
+- **D-015 — EGC-indexed analysis, not delivery.** `qu` reports onset `q` and medial `u`; other written onglides are reported separately too. `gi` uses `i` in the onset before a following vowel (including the shared spelling of `giê`); otherwise `i` can be the nucleus. A single supplied tone need not be on the policy's target to be recognizable; the analyzer only reports a target. It never rewrites text and cannot authorize resolution or delivery.
+- **D-016 — Ranked, conservative recovery.** Use project-authored, sourced structural rules, not lexical validity. Exact complete candidates take precedence. Otherwise consider only table continuations and legal explicit shape or tone recovery, requiring consensus for placement; not every recoverable prefix has a present host. A sole eligible vowel can host a mark in `FreeMarking` even in an invalid recognized unit (`ab`, `bna`, `DĐâ`); it cannot in `StrictStructure`. This resolves a QA fixture inconsistency for `ab` without changing its `Invalid` status. Bare `qu`, an empty unit, unknown clusters, multiple supplied tones and over-bound units cannot authorize placement. Medial constraints use written onset/rime combinations with explicit exceptions; a known loan spelling does not license every coda on that medial. Details and unsupported spellings are documented in [Orthography](ORTHOGRAPHY.md#m2-implementation-and-table-provenance).
