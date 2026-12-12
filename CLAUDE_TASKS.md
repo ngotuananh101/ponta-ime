@@ -34,7 +34,7 @@ Tiếp tục đúng trạng thái repo, đọc spec và decisions. Triển khai 
 ## Task 04 — M4: Core stabilization
 
 ```text
-Đánh giá M0–M3 theo acceptance gates. Triển khai M4: corpus hợp lệ có nguồn, property tests, fuzz targets + smoke/campaign thực tế, regression cho overflow/Unicode/raw restoration, benchmark core. Kiểm tra độc lập oracle và dependency/license. Chạy các check thật, ghi seed, duration, test count và benchmark method; không tạo số liệu giả. Fix bugs thuộc core, không đổi semantics tùy tiện. Chỉ đánh dấu M4 hoàn thành nếu gate đạt; chưa cần UI/desktop.
+Đánh giá M0–M3 theo acceptance gates. Triển khai M4: corpus có provenance, oracle độc lập kiểm chứng tập dạng viết trong phạm vi đặc tả và đối chiếu corpus, ma trận Telex/VNI kiểm thử toàn bộ nhóm quy tắc bắt buộc (docs/M4_COVERAGE.md), property/regression, 1.000.000 fuzz executions, 100.000 stress events, P99 core ≤ 10 µs. Số dạng viết và chuỗi raw phân biệt chỉ để theo dõi. Chạy quality gates, RustSec và rà soát độc lập; ghi actual, seed, duration, test count và benchmark method. Không đóng gate khi thiếu bao phủ bắt buộc, còn advisory chưa xử lý hoặc có regression/mất/nhân đôi input trong phạm vi đã thử. Không đổi semantics tùy tiện; không suy diễn kết quả UI/desktop từ headless.
 ```
 
 ## Task 05 — M5: Reliable runtime

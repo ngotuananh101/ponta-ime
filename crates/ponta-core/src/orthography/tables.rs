@@ -38,6 +38,33 @@ pub(super) struct Rime {
 
 impl Rime {
     pub(super) fn allows_medial_with_coda(self, onset: &str, coda: &str) -> bool {
+        // V1-QU has its own finite nucleus/final scope. Reserved u must not
+        // turn an unrelated ordinary row into a complete qu spelling.
+        if onset == "q" {
+            return match self.vowels {
+                "a" | "ai" | "ao" | "au" | "ay" | "ă" | "â" | "ây" | "e" | "eo" | "ê" | "êu"
+                | "i" | "ô" | "ơ" | "ơi" | "y" => true,
+                "yê" => matches!(coda, "n" | "t"),
+                _ => false,
+            };
+        }
+        // Preserve the accepted bare â/ấ Unicode and tone-host contract.
+        // Other open â is limited to the reserved-qu row above.
+        if self.vowels == "â" && coda.is_empty() && !onset.is_empty() {
+            return false;
+        }
+        if self.vowels == "y" && !matches!(onset, "" | "h" | "k" | "l" | "m" | "s" | "t") {
+            return false;
+        }
+        if self.vowels == "oo" && onset.is_empty() {
+            return false;
+        }
+        if matches!(self.vowels, "uya" | "uyu") && onset != "kh" {
+            return false;
+        }
+        if self.vowels == "uyê" && !matches!(coda, "n" | "t") {
+            return false;
+        }
         if !self.medial {
             return true;
         }
@@ -149,7 +176,7 @@ pub(super) const RIMES: &[Rime] = &[
     rime("ơi", OPEN, 0),
     rime("ua", OPEN, 0),
     rime("ui", OPEN, 0),
-    rime("uô", VELAR, 1),
+    rime("uô", &["m", "n", "ng", "t", "c"], 1),
     rime("uôi", OPEN, 1),
     rime("ưa", OPEN, 0),
     rime("ưi", OPEN, 0),
@@ -165,18 +192,23 @@ pub(super) const RIMES: &[Rime] = &[
         scope: InitialOrQu,
         ..rime("yêu", OPEN, 1)
     },
-    glide("oa", &["", "m", "n", "ng", "nh", "t", "c", "ch"], 1, true),
+    glide(
+        "oa",
+        &["", "m", "n", "ng", "nh", "p", "t", "c", "ch"],
+        1,
+        true,
+    ),
     glide("oai", OPEN, 1, false),
     glide("oao", OPEN, 1, false),
     glide("oay", OPEN, 1, false),
-    glide("oă", &["m", "n", "ng", "t", "c"], 1, false),
+    glide("oă", VELAR, 1, false),
     glide("oe", &["", "n", "t"], 1, true),
     glide("oeo", OPEN, 1, false),
-    glide("uâ", &["n", "ng", "t"], 1, false),
+    glide("uâ", &["n", "ng", "t", "c"], 1, false),
     glide("uây", OPEN, 1, false),
     glide("uê", &["", "nh", "ch"], 1, false),
     glide("uơ", OPEN, 1, false),
-    glide("uy", &["", "n", "nh", "t", "ch"], 1, true),
+    glide("uy", &["", "n", "nh", "p", "t", "ch"], 1, true),
     glide("uya", OPEN, 1, false),
     glide("uyê", VELAR, 2, false),
     glide("uyu", OPEN, 1, false),

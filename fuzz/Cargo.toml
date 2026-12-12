@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "ponta-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+ponta-core = { path = "../crates/ponta-core" }
+unicode-segmentation = "=1.12.0"
+
+[lib]
+crate-type = ["staticlib"]
+
+[profile.release]
+debug = 1
+panic = "abort"

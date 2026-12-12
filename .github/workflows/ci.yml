@@ -24,6 +24,10 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Lint workspace and test targets
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Verify independent orthography profile artifacts and controls
+        run: |
+          python3 -I tools/m4-v1-profile.py --check
+          python3 -I tools/test-m4-v1-profile.py
       - name: Test workspace
         run: cargo test --workspace --locked
       - name: Build release workspace

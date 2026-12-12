@@ -11,4 +11,8 @@ unicode-segmentation = "=1.12.0"
 
 [dev-dependencies]
 serde = { version = "=1.0.228", features = ["derive"] }
-serde_json = "=1.0.145"
+serde_json = "=1.0.157"
+
+[[bench]]
+name = "core_m4"
+harness = false

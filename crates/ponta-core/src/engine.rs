@@ -113,13 +113,25 @@ impl Engine {
 }
 
 fn joins_tail(left: &str, right: &str) -> bool {
-    if left.is_empty() {
+    if left.is_empty() || ascii_alphanumeric_break(left, right) {
         return false;
     }
     let joined = [left, right].concat();
     !joined
         .grapheme_indices(true)
         .any(|(offset, _)| offset == left.len())
+}
+
+// Adjacent ASCII alphanumerics are both Other (UAX #29): no no-break rule
+// can apply at their boundary, regardless of the preceding context. A
+// multi-scalar right cluster, punctuation or any non-ASCII boundary falls
+// back to full segmentation.
+fn ascii_alphanumeric_break(left: &str, right: &str) -> bool {
+    matches!(right.as_bytes(), [byte] if byte.is_ascii_alphanumeric())
+        && left
+            .as_bytes()
+            .last()
+            .is_some_and(u8::is_ascii_alphanumeric)
 }
 
 #[cfg(test)]
@@ -130,6 +142,36 @@ mod tests {
         orthography::{TonePolicy, ValidationPolicy},
         unicode::Normalization,
     };
+
+    #[test]
+    fn ascii_boundary_fast_path_matches_full_segmentation() {
+        let alphanumeric = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        for &a in alphanumeric {
+            for &b in alphanumeric {
+                let left = char::from(a).to_string();
+                let right = char::from(b).to_string();
+                assert!(ascii_alphanumeric_break(&left, &right));
+                let joined = format!("{left}{right}");
+                assert!(joined.grapheme_indices(true).any(|(i, _)| i == left.len()));
+                assert!(!joins_tail(&left, &right));
+            }
+        }
+        for (left, right, joins) in [
+            ("a", "\u{301}", true),
+            ("a", "a\u{301}", false),
+            ("\r", "\n", true),
+            ("\u{600}", "a", true),
+            ("🇻", "🇳", true),
+            ("👩\u{200d}", "🔬", true),
+            ("\u{1100}", "\u{1161}", true),
+            ("क्", "क", true),
+            ("a", " ", false),
+            ("á", "b", false),
+        ] {
+            assert!(!ascii_alphanumeric_break(left, right));
+            assert_eq!(joins_tail(left, right), joins, "{left:?} + {right:?}");
+        }
+    }
 
     fn type_ascii(engine: &mut Engine, keys: &str) {
         for i in 0..keys.len() {

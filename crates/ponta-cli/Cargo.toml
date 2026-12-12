@@ -8,5 +8,5 @@ publish.workspace = true
 [dependencies]
 ponta-core = { path = "../ponta-core" }
 serde = { version = "=1.0.228", features = ["derive"] }
-serde_json = "=1.0.145"
+serde_json = "=1.0.157"
 unicode-segmentation = "=1.12.0"

@@ -1,0 +1,6 @@
+# D-029/U-HORN: explicit newly licensed V1 structural anchors (not a lexicon).
+# spelling	host_a	host_b	onset_len	medial_len	nucleus_len	coda_len
+bưm	1	1	1	0	1	1
+bưn	1	1	1	0	1	1
+hưm	1	1	1	0	1	1
+ưm	0	0	0	0	1	1
